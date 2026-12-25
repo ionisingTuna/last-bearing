@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<meta name="description" content="Look around a real street panorama and find your bearing in five rounds.">
+<title>Last Bearing | Street Atlas</title><link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101c19'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23c9fb82' stroke-width='2'/%3E%3Cpath d='m43 19-6 18-18 8 8-18z' fill='%23c9fb82'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="masthead"><div class="shell mast-inner">
+  <div class="brand"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor"/><path d="M27 12l-4 11-11 5 5-11z" fill="currentColor"/></svg><strong>LAST BEARING</strong><span class="version">v0.1.0</span></div>
+  <span class="mast-note"><i></i> STREET ATLAS <span class="mast-divider">/</span> SOLO</span>
+</div></header>
+<main class="shell">
+  <section class="intro" aria-labelledby="title"><div><p class="eyebrow">◈ &nbsp; THE FIELD GAME</p><h1 id="title">Where are you<span>?</span></h1><p class="tagline">Look for clues in a real 360° panorama. Then put your pin on the map.</p></div>
+    <div class="stats" aria-label="Game progress"><div><span>ROUND</span><strong id="round">01<span> / 05</span></strong><div class="dots" id="dots" aria-hidden="true"></div></div><div><span>TOTAL SCORE</span><strong id="total">0<span> pts</span></strong></div></div>
+  </section>
+  <div class="board">
+    <section class="panel scene" aria-labelledby="scene-title">
+      <header class="panel-head"><h2 id="scene-title"><b>01</b> Street view</h2><span class="micro">360° CAMERA</span></header>
+      <div id="viewer" class="viewer" tabindex="0" role="region" aria-label="Street panorama. Use arrow keys to look around and plus or minus to zoom.">
+        <canvas id="pano" aria-hidden="true"></canvas><div id="pano-fallback" hidden></div>
+        <div class="view-message" id="view-message" role="status"><span>Finding a street…</span><button id="retry" hidden>Try again</button></div>
+        <div class="compass" id="compass" aria-hidden="true" hidden><span>N</span><svg width="32" height="32" viewBox="0 0 32 32"><path d="M16 4l5 12-5-1-5 1z" fill="currentColor"/><path d="M16 28l5-12-5 2-5-2z" fill="none" stroke="currentColor"/></svg><strong id="bearing">000°</strong></div>
+        <div class="view-controls controls" aria-label="Panorama controls" hidden id="view-controls"><button id="view-in" aria-label="Zoom in on panorama">+</button><button id="view-out" aria-label="Zoom out of panorama">−</button><button id="view-reset" aria-label="Reset panorama view" title="Reset panorama">↺</button></div>
+        <span class="view-help" id="view-help" hidden>DRAG TO LOOK</span>
+      </div>
+      <footer class="panel-foot scene-foot"><a href="https://panoramax.xyz/" target="_blank" rel="noreferrer">Panoramax</a><span id="credit"></span></footer>
+    </section>
+    <section class="panel map-panel" aria-labelledby="map-title">
+      <header class="panel-head"><h2 id="map-title"><b>02</b> Your guess</h2><span class="micro">WORLD MAP</span></header>
+      <div class="map-wrap"><canvas id="guess-map" tabindex="0" role="region" aria-label="Guess map. Click or tap to place a pin, drag to move, or use arrow keys to move and Enter to place a pin."></canvas>
+        <div class="map-controls controls" aria-label="Map controls"><button id="map-in" aria-label="Zoom in on map">+</button><button id="map-out" aria-label="Zoom out of map">−</button><button id="map-reset" aria-label="Reset world map" title="Reset world map">⌂</button></div>
+        <div class="map-help">DRAG TO PAN <span>·</span> SCROLL TO ZOOM</div><a class="map-credit" href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth</a>
+      </div>
+      <div class="guess-foot"><div class="map-action"><p id="pin-status" class="pin-status" role="status">Click the map to place a pin.</p><button class="action" id="guess" disabled>Lock in guess <span>↗</span></button></div>
+        <div id="result" hidden><p class="eyebrow" id="result-kicker">ROUND REPORT</p><h3 id="place"></h3><div id="result-source"></div><div class="result-numbers"><p><strong id="distance"></strong><span> FROM THE SPOT</span></p><p><strong id="points"></strong><span> / 5,000 PTS</span></p></div><div class="result-actions"><button class="action" id="next">Next round <span>→</span></button></div></div>
+      </div>
+    </section>
+  </div>
+  <section class="summary" id="summary" aria-labelledby="summary-title" hidden><header><div><p class="eyebrow">◈ &nbsp; FIELD REPORT</p><h2 id="summary-title" tabindex="-1">Expedition complete.</h2><p id="summary-score"></p></div><button class="action" id="replay">Play again <span>↻</span></button></header><ol id="summary-list"></ol></section>
+  <footer class="site-foot"><span>LAST BEARING / FIELD EDITION</span><span>5 ROUNDS <b>·</b> 25,000 POSSIBLE POINTS</span></footer>
+</main><script type="module" src="app.js"></script>
+</body></html>
